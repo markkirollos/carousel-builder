@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محوّل الكاروسيل — Carousel Builder</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f5f7;color:#1c2333;line-height:1.7}
+.page{max-width:960px;margin:0 auto;padding:28px 18px 60px}
+.topbar{background:linear-gradient(135deg,#500724,#c2185b);color:#fff;border-radius:18px;padding:26px 30px;margin-bottom:22px}
+.topbar h1{font-size:24px}
+.topbar p{opacity:.85;font-size:14px;margin-top:4px}
+.card{background:#fff;border:1px solid #e3e6ee;border-radius:14px;padding:22px 24px;margin-bottom:18px}
+.card h2{font-size:17px;color:#500724;margin-bottom:14px;border-right:4px solid #c2185b;padding-right:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+label{font-size:13px;font-weight:600;color:#444d66;display:block;margin-bottom:4px}
+input,select,textarea{width:100%;padding:9px 12px;border:1px solid #d5d9e4;border-radius:9px;font-size:14px;font-family:inherit;background:#fff}
+textarea{min-height:160px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #f48fb1;border-color:#c2185b}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+button{cursor:pointer;border:none;border-radius:10px;padding:12px 26px;font-size:15px;font-weight:700;font-family:inherit}
+.primary{background:#c2185b;color:#fff}
+.primary:hover{background:#a3154e}
+.ghost{background:#eef0f5;color:#500724}
+.ghost:hover{background:#e0e3ec}
+.slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.slide{border:1px solid #e3e6ee;border-radius:12px;padding:14px;background:#fff;position:relative}
+.slide .badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;border-radius:20px;padding:2px 10px;color:#fff}
+.badge.hook{background:#c2185b}.badge.body{background:#455a64}.badge.cta{background:#2e7d32}
+.slide .txt{margin-top:26px;font-size:14px;white-space:pre-wrap;min-height:70px}
+.slide .meta{font-size:12px;color:#7a8199;margin-top:8px;display:flex;justify-content:space-between}
+.slide.over{border-color:#c62828;background:#fff5f5}
+.slide .meta .n{font-weight:700;color:#500724}
+.copybtn{background:none;border:1px solid #d5d9e4;border-radius:7px;padding:2px 10px;font-size:12px;color:#500724;font-weight:400;cursor:pointer}
+.copybtn:hover{background:#fce4ec}
+.warn{background:#fff7ed;border-right:4px solid #f59e0b;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px}
+.hint{font-size:12px;color:#7a8199;margin-top:3px}
+#result{display:none}
+footer{font-size:12px;color:#7a8199;text-align:center;margin-top:26px;line-height:2}
+.err{color:#b3261e;font-size:13px;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <h1>محوّل الكاروسيل</h1>
+    <p>الصق نص طويل (مقال، بوست مدونة، ثريد) ← خطة كاروسيل إنستجرام جاهزة: سلايد هوك، سلايدات محتوى محترمة حدود النص، وسلايد سي تي إيه. حد أقصى ١٠ سلايدات زي إنستجرام بالظبط.</p>
+  </div>
+
+  <div class="card">
+    <h2>١ · النص والإعدادات</h2>
+    <label>النص الطويل</label>
+    <textarea id="src" placeholder="الصق المقال أو البوست الطويل هنا…"></textarea>
+    <div class="grid" style="margin-top:10px">
+      <div><label>ستايل الهوك</label><select id="hook"></select></div>
+      <div><label>ستايل السي تي إيه</label><select id="cta"></select></div>
+      <div><label>هاندل الحساب (اختياري)</label><input id="handle" placeholder="window.marketing" style="direction:ltr"></div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="go">حوّل لكاروسيل</button>
+      <button class="ghost" id="sample">جرّب مثال جاهز</button>
+    </div>
+    <p class="hint">حد النص المريح ١١٠ حرف للسلايد، الأقصى ١٥٠ (هيتعلم بالأحمر لو عدّاه). أول جملة بتتحول لهوك، فمش بتتكرر في المحتوى.</p>
+    <p class="err" id="err"></p>
+  </div>
+
+  <div id="result">
+    <div class="card">
+      <h2>٢ · خطة السلايدات</h2>
+      <div class="warn" id="trimWarn" style="display:none"></div>
+      <div class="slides" id="slides"></div>
+      <div class="actions"><button class="primary" id="dlTxt">نزّل الخطة كلها (TXT)</button></div>
+    </div>
+  </div>
+
+  <footer>تقسيم الجمل والتجميع قواعد محلية — راجع انسياب الجمل بعينك قبل التصميم<br>
+  <span style="direction:ltr;display:inline-block">Carousel Builder · MIT License</span></footer>
+</div>
+<script src="carousel-engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
